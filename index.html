@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Meu Amorzinho ❤️</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Verdana', sans-serif;
+            background-color: #1a1a1a;
+            color: white;
+            overflow: hidden;
+        }
+
+        #novel-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            max-width: 500px; /* Ajustado para telas de celular */
+            margin: 0 auto;
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        #background-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 65%;
+            background-size: cover;
+            background-position: center;
+            transition: background-image 0.5s ease-in-out;
+            z-index: 1;
+        }
+
+        #gradient-overlay {
+            position: absolute;
+            bottom: 35%;
+            left: 0;
+            width: 100%;
+            height: 10%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(30,30,30,1));
+            z-index: 2;
+        }
+
+        #dialogue-box {
+            position: relative;
+            min-height: 35%;
+            background-color: #1e1e1e;
+            border-top: 3px solid #ff4d4d;
+            padding: 15px;
+            box-sizing: border-box;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        #character-name {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #ff4d4d;
+            margin-bottom: 8px;
+        }
+
+        #dialogue-text {
+            font-size: 1em;
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        #choices-container {
+            display: flex;
+            flex-direction: column; /* Botões um embaixo do outro */
+            gap: 10px;
+            width: 100%;
+        }
+
+        .choice-btn {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 0.95em;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        #music-control {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 10;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid white;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="nossa_musica.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-control" onclick="toggleMusic()">🎵 Som: Off</button>
+
+    <div id="novel-container">
+        <div id="background-img"></div>
+        <div id="gradient-overlay"></div>
+
+        <div id="dialogue-box">
+            <div>
+                <div id="character-name">sua gatinha</div>
+                <div id="dialogue-text">...</div>
+            </div>
+            
+            <div id="choices-container">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        const images = {
+            inicio: 'foto_inicio.jpeg', 
+            triste: 'Foto_Triste.HEIC',
+            amor: 'Foto_Amor.HEIC',
+            final: 'Foto_Final.HEIC'
+        };
+
+        const story = {
+            index: {
+                text: "meu principeee... Eu sei que você ta tristinho mas eu queria te falar que eu te amo tanto tanto tanto tanto, voce é o amor da minha vida, e tudo que eu puder pra te fazer feliz, eu vou fazer. Aperta continuar pra vc ter uma surpresinha",
+                image: images.inicio,
+                choices: [
+                    { text: "tabom chatinha❤️", nextScene: 'cena_especial' },
+                    { text: "nao☹️", nextScene: 'cena_reforco' }
+                ]
+            },
+            cena_reforco: {
+                text: "paraaa de fazer graca amor KKKK aperta continuar pra ganhar a surpresa meu chatinho",
+                image: images.triste,
+                choices: [
+                    { text: "aperta aquiiiiii ", nextScene: 'cena_especial' }
+                ]
+            },
+            cena_especial: {
+                text: "Sabe amorzinho,eu estava lembrando hoje de cada momento nosso, e todo dia tenho mais certeza de quem eu escolhi pra minha vida, voce e minha alma, eu amo vc tanto que vc nem imagina. Quero que vc aperte o som, ou pelo menos comece a prestar atencao na musiquinha, eu quero te falar exatamente isso, entao presta atencao na letraaaa.",
+                image: images.amor,
+                choices: [
+                    { text: "Eu te aamooo", nextScene: 'cena_reafirmacao' },
+                    { text: "e a surpresa?", nextScene: 'cena_detalhe' }
+                ]
+            },
+            cena_detalhe: {
+                text: "é neee,so isso que te importaKKKKK é uma coisinha bestinha tb mas que fiz com todooooo o carinho do mundo, eu ti amuuuuu, continua falando cmg aqui que ja ja libera um codigo pra vc ter a surpresa",
+                image: images.amor,
+                choices: [
+                    { text: "Continuar", nextScene: 'cena_reafirmacao' }
+                ]
+            },
+            cena_reafirmacao: {
+                text: "Eu sei que as coisas estão difíceis agora, mas você é tao incrivel, sei que ja ja esta sorrindo dnv ❤️. Eu estou aqui pra segurar sua mão sempre que você precisar, ate quando vc estiver tao cansado que nao aguenta mais vou estar aqui com vc, eu te amo, muito. Vou ser a melhor pessoa do mundo para vc meu principe.",
+                image: images.amor,
+                choices: [
+                    { text: "Eu te amo, mas e a surpresa? ", nextScene: 'final' }
+                ]
+            },
+            final: {
+                text: "Eu te amo muito, muito mesmo. Masssss pra vc ganhar a surpresa vc tem que mandar uma foto sorrindo gostoso ❤️",
+                image: images.final,
+                choices: [
+                    { text: "voltar ao incio", nextScene: 'index' }
+                ]
+            }
+        };
+
+        function renderScene(sceneId) {
+            const scene = story[sceneId];
+            if (!scene) return;
+
+            document.getElementById('dialogue-text').innerText = scene.text;
+            document.getElementById('background-img').style.backgroundImage = `url(${scene.image})`;
+
+            const choicesContainer = document.getElementById('choices-container');
+            choicesContainer.innerHTML = ''; 
+
+            scene.choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn';
+                btn.innerText = choice.text;
+                btn.onclick = () => renderScene(choice.nextScene);
+                choicesContainer.appendChild(btn);
+            });
+        }
+
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-control');
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                musicBtn.innerText = "🎵 Som: On";
+            } else {
+                music.pause();
+                musicBtn.innerText = "🎵 Som: Off";
+            }
+        }
+
+        // Isso garante que os botões apareçam assim que carregar
+        window.onload = () => {
+            renderScene('index');
+        };
+    </script>
+</body>
+</html>
